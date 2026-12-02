@@ -1,0 +1,23 @@
+services:
+  floci:
+    image: floci/floci:2.6.0
+    container_name: cloud-reliability-floci
+
+    ports:
+      - "127.0.0.1:4570:4566"
+
+    environment:
+      FLOCI_SERVICES_EKS_MOCK: "false"
+
+      FLOCI_STORAGE_MODE: "persistent"
+      FLOCI_STORAGE_PERSISTENT_PATH: "/app/data"
+
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+      FLOCI_SERVICES_IAM_SEED_DEPLOYER_PRINCIPAL: "true"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - floci-data:/app/data
+
+volumes:
+  floci-data:
